@@ -113,14 +113,14 @@ export default function LearnCatalogue({ view, tutorials, paths, topics }: {
 
       <nav className="clp-learn-nav" aria-label="Learning formats">
         <Link href="/learn" aria-current={view === 'all' ? 'page' : undefined}>All</Link>
-        {formats.map(format => <Link key={format.id} href={format.href} aria-current={view === format.id ? 'page' : undefined}>{format.label}</Link>)}
+        {formats.map(format => <Link key={format.id} href={format.href} data-format={format.id} aria-current={view === format.id ? 'page' : undefined}>{format.label}</Link>)}
       </nav>
 
       <div className="clp-learn-filters">
         <label className="clp-learn-search">
           <Search size={18} aria-hidden="true" />
           <span className="sr-only">Search learning resources</span>
-          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search skills or topics" />
+          <input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Search topics" />
         </label>
         <label>
           <span className="sr-only">Filter by topic</span>
@@ -137,7 +137,7 @@ export default function LearnCatalogue({ view, tutorials, paths, topics }: {
       {sections.map(section => {
         const Icon = section.icon;
         return (
-          <section key={section.id} className="clp-learn-section" aria-labelledby={`learn-${section.id}`}>
+          <section key={section.id} className="clp-learn-section" data-format={section.id} aria-labelledby={`learn-${section.id}`}>
             {view === 'all' && section.cards.length > 0 && (
               <div className="clp-learn-section-heading">
                 <h2 id={`learn-${section.id}`}><Icon size={21} aria-hidden="true" />{section.label}</h2>

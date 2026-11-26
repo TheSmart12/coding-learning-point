@@ -3,6 +3,7 @@ import '@/styles/globals.css';
 import '@/styles/clp-global-search.css';
 import '@/styles/tutorial-reader.css';
 import '@/styles/learn-catalogue.css';
+import '@/styles/glass-surfaces.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import PointAICopilot from '@/components/PointAICopilot';

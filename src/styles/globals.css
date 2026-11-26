@@ -41,10 +41,10 @@ body {
 
 /* CLP NEON STUDIO V5 START */
 /* CodingLearningPoint original Neon Studio UI - scoped styling, no copied assets */
-html.dark { color-scheme: dark; --clp-text:#f1f7ff;--clp-muted:#9baec7;--clp-soft:#71849f;--clp-panel:rgba(12,20,42,.88);--clp-panel-strong:#101c38;--clp-line:rgba(80,129,172,.31);--clp-back:#050b1c;--clp-ring-track:#24334c;--clp-shadow:rgba(0,0,0,.32); }
-html:not(.dark) {color-scheme:light;--clp-text:#10213b;--clp-muted:#4b617e;--clp-soft:#6c809b;--clp-panel:rgba(255,255,255,.91);--clp-panel-strong:#f5f9ff;--clp-line:rgba(64,100,142,.22);--clp-back:#eef5ff;--clp-ring-track:#dbe6f2;--clp-shadow:rgba(24,54,93,.10);}
-:root {--clp-header-height:95px;--clp-accent:#63e3d7;--clp-on-accent:#07242a;--clp-accent-surface:#103035}
-html:not(.dark) {--clp-accent:#0c6b63;--clp-on-accent:#fff;--clp-accent-surface:#ddf2ed}
+html.dark { color-scheme: dark; --clp-text:#f7fbff;--clp-muted:#b5c6df;--clp-soft:#71849f;--clp-panel:rgba(12,20,42,.88);--clp-panel-strong:#101c38;--clp-line:rgba(80,129,172,.31);--clp-back:#050817;--clp-ring-track:#24334c;--clp-shadow:rgba(0,0,0,.32); }
+html:not(.dark) {color-scheme:light;--clp-text:#0c1b33;--clp-muted:#354c68;--clp-soft:#6c809b;--clp-panel:rgba(255,255,255,.91);--clp-panel-strong:#f5f9ff;--clp-line:rgba(64,100,142,.22);--clp-back:#f1f6fd;--clp-ring-track:#dbe6f2;--clp-shadow:rgba(24,54,93,.10);}
+:root {--clp-header-height:95px;--clp-accent:#35f2ff;--clp-on-accent:#031a24;--clp-accent-surface:#09343e}
+html:not(.dark) {--clp-accent:#00667e;--clp-on-accent:#fff;--clp-accent-surface:#dff5fb}
 html.dark body, html:not(.dark) body {background:var(--clp-back);color:var(--clp-text)}
 .clp-topbar,.clp-studio-frame,.clp-course-card,.clp-guide-card,.clp-studio-panel {color:var(--clp-text)}
 .clp-topbar {position:sticky;top:0;z-index:60;padding:13px max(16px,calc((100vw - 1450px)/2));background:var(--clp-back);border-bottom:1px solid var(--clp-line);}
@@ -131,7 +131,6 @@ html:not(.dark) .clp-courses-page h1 {color:#10213b!important}html:not(.dark) .c
 /* Existing homepage has hardcoded dark-mode white; adjust only homepage hero when light theme is selected. */
 html:not(.dark) .clp-home-content .clp-home-hero h1, html:not(.dark) .clp-home-content .clp-home-hero .clp-home-stat-label { color:#122747 !important; }
 html:not(.dark) .clp-home-content .clp-home-hero .clp-home-hero-badge { background:#efffff !important; color:#125074 !important; border-color:#89dbe7 !important; }
-html:not(.dark) .clp-home-content .clp-home-hero h1 .clp-home-gradient { background-image:linear-gradient(90deg,#0863b7,#0b847c,#6646d8) !important; -webkit-background-clip:text !important; background-clip:text !important; color:transparent !important; }
 @media (prefers-reduced-motion:reduce) { .clp-library-card { transition:none; } }
 
 /* Override pre-existing broad light-mode course button rules for the new library controls. */
@@ -268,6 +267,11 @@ html:not(.dark) .clp-de-lab h2,html:not(.dark) .clp-de-lab h3,html:not(.dark) .c
 .clp-help-toggle:hover { background: var(--clp-accent-surface); color: var(--clp-accent); }
 @media (max-width:1170px) { :root { --clp-header-height:89px; } }
 @media (max-width:680px) { :root { --clp-header-height:85px; } }
+@media (max-width:360px) {
+  .clp-topbar-inner { gap: 5px; padding-inline: 4px; }
+  .clp-top-brand { gap: 7px; }
+  .clp-brand-emblem { width: 34px; height: 34px; }
+}
 @media (prefers-reduced-motion:reduce) { .clp-topbar *, .clp-home-hero a { transition:none !important; } .clp-home-hero a:hover { transform:none; } }
 .clp-top-actions .clp-mobile-toggle.clp-account-toggle { display: inline-flex; }
 .clp-topbar .clp-sign-out {

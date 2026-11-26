@@ -1,0 +1,198 @@
+:root {
+  --clp-glass-fill: rgb(12 21 43 / 95%);
+  --clp-glass-nav: rgb(10 16 34 / 88%);
+  --clp-glass-edge: rgb(133 156 217 / 30%);
+  --clp-glass-rim: rgb(225 238 255 / 12%);
+  --clp-glass-glow: rgb(26 231 255 / 33%);
+  --clp-glass-tint: rgb(34 211 246 / 12%);
+  --clp-glass-violet: rgb(127 69 255 / 33%);
+  --clp-glass-cyan: rgb(1 185 234 / 27%);
+  --clp-glass-dot: rgb(172 200 250 / 28%);
+  --clp-glass-cta-end: #5bafff;
+  --clp-courses-accent: #c19dff;
+  --clp-paths-accent: #62f5b3;
+}
+
+html:not(.dark) {
+  --clp-glass-fill: rgb(255 255 255 / 96%);
+  --clp-glass-nav: rgb(240 248 255 / 90%);
+  --clp-glass-edge: rgb(38 104 146 / 27%);
+  --clp-glass-rim: rgb(255 255 255 / 92%);
+  --clp-glass-glow: rgb(13 139 128 / 20%);
+  --clp-glass-tint: rgb(27 173 178 / 10%);
+  --clp-glass-violet: rgb(116 75 238 / 13%);
+  --clp-glass-cyan: rgb(0 172 217 / 13%);
+  --clp-glass-dot: rgb(55 94 151 / 19%);
+  --clp-glass-cta-end: #125e8b;
+  --clp-courses-accent: #5730a6;
+  --clp-paths-accent: #006846;
+}
+
+html.dark body,
+html:not(.dark) body {
+  background:
+    radial-gradient(ellipse at 5% 7%, var(--clp-glass-cyan), transparent 48%) top center / 100% 50rem no-repeat,
+    radial-gradient(ellipse at 96% 11%, var(--clp-glass-violet), transparent 44%) top center / 100% 50rem no-repeat,
+    var(--clp-back);
+}
+
+/* A separate backdrop keeps the fixed search dialog anchored to the viewport. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .clp-topbar,
+  .tutorial-section-nav { background: transparent; }
+
+  .clp-topbar::before,
+  .tutorial-section-nav::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--clp-glass-nav);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    backdrop-filter: blur(16px) saturate(135%);
+  }
+}
+
+.clp-topbar {
+  border-bottom-color: var(--clp-glass-edge);
+  border-image: linear-gradient(90deg, transparent, var(--clp-glass-cyan) 26%, var(--clp-glass-violet) 74%, transparent) 1;
+  box-shadow: 0 1px 16px var(--clp-glass-tint);
+}
+
+.clp-brand-emblem {
+  border-color: var(--clp-glass-edge);
+  box-shadow: inset 0 1px var(--clp-glass-rim), 0 0 15px var(--clp-glass-glow);
+}
+
+.clp-topbar :is(.clp-top-links, .clp-mobile-links) a[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--clp-glass-edge), 0 0 14px var(--clp-glass-tint);
+}
+
+.clp-home-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 26% 44%, var(--clp-glass-cyan), transparent 48%),
+    radial-gradient(ellipse at 72% 41%, var(--clp-glass-violet), transparent 50%);
+  mask-image: linear-gradient(transparent, black 16% 89%, transparent);
+}
+
+.clp-home-atmosphere::before {
+  content: '';
+  position: absolute;
+  inset-inline: 11%;
+  bottom: 8%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clp-accent) 33%, var(--clp-courses-accent) 67%, transparent);
+  opacity: .38;
+  box-shadow: 0 0 16px var(--clp-glass-glow);
+}
+
+.clp-home-atmosphere::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--clp-glass-dot) 1px, transparent 1.25px) center / 24px 24px;
+  mask-image: radial-gradient(ellipse at center, transparent 34%, black 57%, transparent 75%);
+}
+
+.clp-home-gradient { color: var(--clp-accent); }
+.clp-home-shortcuts a { color: var(--clp-muted); }
+.clp-home-shortcuts a svg,
+.clp-home-shortcuts a:is(:hover, :focus-visible) { color: var(--clp-accent); }
+
+@supports (background-clip: text) {
+  .clp-home-gradient {
+    background: linear-gradient(105deg, var(--clp-accent) 12%, var(--clp-glass-cta-end) 49%, var(--clp-courses-accent) 87%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .clp-home-gradient { background: none; color: CanvasText; }
+}
+
+.clp-learn-nav [data-format='courses'],
+.clp-learn-section[data-format='courses'] { --clp-accent: var(--clp-courses-accent); }
+
+.clp-learn-nav [data-format='paths'],
+.clp-learn-section[data-format='paths'] { --clp-accent: var(--clp-paths-accent); }
+
+.clp-learn-section[data-format] {
+  --clp-glass-edge: color-mix(in srgb, var(--clp-accent) 43%, transparent);
+  --clp-glass-tint: color-mix(in srgb, var(--clp-accent) 12%, transparent);
+  --clp-glass-glow: color-mix(in srgb, var(--clp-accent) 34%, transparent);
+}
+
+:is(.clp-glass-surface, .tutorial-outline-panel) {
+  border-color: var(--clp-glass-edge);
+  background: linear-gradient(135deg, var(--clp-glass-tint), transparent 66%) var(--clp-glass-fill);
+  box-shadow: inset 0 1px var(--clp-glass-rim), 0 8px 24px var(--clp-shadow);
+}
+
+.tutorial-outline-panel :is(a:hover, [aria-current='location']),
+.tutorial-section-nav :is([aria-current='location'], .tutorial-mobile-outline[open] > summary) {
+  color: var(--clp-accent);
+  background: var(--clp-accent-surface);
+}
+
+.clp-learn-card-label span:first-child { flex-shrink: 0; }
+.clp-learn-card-label span + span { text-align: end; }
+
+:is(.clp-learn-card, .clp-glass-hover):focus-within,
+.clp-learn-card:target {
+  border-color: var(--clp-accent);
+  box-shadow: inset 0 1px var(--clp-glass-rim), 0 0 0 2px var(--clp-glass-glow), 0 10px 28px var(--clp-shadow);
+}
+
+:is(.clp-glass-primary, .clp-learn-primary, .clp-topbar .clp-signup-link) {
+  color: var(--clp-on-accent);
+  background: linear-gradient(120deg, var(--clp-accent), var(--clp-glass-cta-end));
+  box-shadow: 0 4px 21px var(--clp-glass-glow);
+}
+
+.clp-glass-link:hover,
+.clp-glass-link:focus-visible { background: var(--clp-accent-surface); }
+
+:is(.clp-glass-link, .clp-glass-primary, .clp-glass-secondary):focus-visible {
+  outline: 2px solid var(--clp-accent);
+  outline-offset: 3px;
+}
+
+.clp-glass-secondary {
+  color: var(--clp-text);
+  border-color: var(--clp-glass-edge);
+  background: var(--clp-glass-fill);
+  box-shadow: inset 0 1px var(--clp-glass-rim);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.clp-learn-card, .clp-glass-hover):hover {
+    border-color: var(--clp-accent);
+    box-shadow: inset 0 1px var(--clp-glass-rim), 0 0 24px var(--clp-glass-glow), 0 12px 30px var(--clp-shadow);
+  }
+
+  :is(.clp-glass-primary, .clp-learn-primary, .clp-topbar .clp-signup-link):hover {
+    filter: brightness(1.08);
+    box-shadow: 0 0 24px var(--clp-glass-glow), 0 4px 16px var(--clp-shadow);
+  }
+
+  .clp-glass-secondary:hover { border-color: var(--clp-accent); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.clp-learn-card, .clp-glass-hover, .clp-glass-primary, .clp-glass-secondary, .clp-learn-primary) {
+    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease, filter 160ms ease;
+  }
+
+  .clp-glass-link { transition: background-color 160ms ease; }
+  :is(.clp-learn-action, .clp-glass-primary) svg.lucide-arrow-right { transition: transform 160ms ease; }
+
+  @media (hover: hover) and (pointer: fine) {
+    :is(.clp-learn-card, .clp-glass-hover, .clp-glass-primary, .clp-glass-secondary):hover { transform: translateY(-3px); }
+    :is(.clp-learn-action, .clp-glass-primary):hover svg.lucide-arrow-right { transform: translateX(3px); }
+  }
+}

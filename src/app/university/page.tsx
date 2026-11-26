@@ -36,18 +36,18 @@ export default function UniversityPage() {
         </ul>
         <div className="mt-6 flex flex-wrap gap-3">
           {firstLesson && (
-            <Link href={`/university/learn/${firstLesson.id}`} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300">
+            <Link href={`/university/learn/${firstLesson.id}`} className="clp-glass-primary inline-flex min-h-11 items-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold">
               Start first lesson <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           )}
-          <Link href="#roadmap" className="inline-flex min-h-11 items-center rounded-lg border border-[var(--clp-line)] px-4 py-2 text-sm font-semibold hover:bg-[var(--clp-panel)]">
+          <Link href="#roadmap" className="clp-glass-secondary inline-flex min-h-11 items-center rounded-lg border px-4 py-2 text-sm font-semibold">
             View programme roadmap
           </Link>
         </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start">
-        <section id="published-lessons" aria-labelledby="published-lessons-title" className="scroll-mt-28 rounded-2xl border border-[var(--clp-line)] bg-[var(--clp-panel)] p-5 sm:p-6">
+        <section id="published-lessons" aria-labelledby="published-lessons-title" className="clp-glass-surface scroll-mt-28 rounded-2xl border p-5 sm:p-6">
           <h2 id="published-lessons-title" className="flex items-center gap-2 text-xl font-semibold">
             <BookOpen aria-hidden="true" className="size-5 text-emerald-700 dark:text-emerald-300" /> Required lessons
           </h2>
@@ -58,7 +58,7 @@ export default function UniversityPage() {
             <ol className="mt-4 divide-y divide-[var(--clp-line)]">
               {lessons.map((lesson, index) => (
                 <li key={lesson.id}>
-                  <Link href={`/university/learn/${lesson.id}`} className="group flex min-h-16 items-center gap-3 rounded-lg px-2 py-3 text-sm hover:bg-[var(--clp-panel-strong)] sm:gap-4">
+                  <Link href={`/university/learn/${lesson.id}`} className="clp-glass-link group flex min-h-16 items-center gap-3 rounded-lg px-2 py-3 text-sm sm:gap-4">
                     <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg border border-[var(--clp-line)] text-sm font-medium text-[var(--clp-muted)]">{index + 1}</span>
                     <span className="flex-1 font-semibold group-hover:underline">{lesson.title}</span>
                     <span className="flex shrink-0 items-center gap-1 text-xs text-[var(--clp-muted)]">
@@ -75,7 +75,7 @@ export default function UniversityPage() {
         </section>
 
         {firstLesson && (
-          <section id="certificate" aria-labelledby="certificate-title" className="scroll-mt-28 rounded-2xl border border-emerald-500/40 bg-[var(--clp-panel)] p-5 sm:p-6">
+          <section id="certificate" aria-labelledby="certificate-title" className="clp-glass-surface scroll-mt-28 rounded-2xl border p-5 sm:p-6">
             <h2 id="certificate-title" className="flex items-center gap-2 text-lg font-semibold">
               <Award aria-hidden="true" className="size-5 text-emerald-700 dark:text-emerald-300" /> University certificate
             </h2>
@@ -96,7 +96,7 @@ export default function UniversityPage() {
           <ol className="mt-4 grid gap-3 sm:grid-cols-3">
             {practice.map((resource, index) => (
               <li key={resource.id}>
-                <Link href={resource.href} className="group flex h-full items-center gap-3 rounded-xl border border-[var(--clp-line)] bg-[var(--clp-panel)] p-4 hover:bg-[var(--clp-panel-strong)]">
+                <Link href={resource.href} className="clp-glass-surface clp-glass-hover clp-glass-link group flex h-full items-center gap-3 rounded-xl border p-4">
                   <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-lg border border-[var(--clp-line)] text-sm font-medium text-[var(--clp-muted)]">{index + 1}</span>
                   <span className="flex-1 text-sm font-semibold group-hover:underline">{resource.title}</span>
                   <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-[var(--clp-muted)]" />
