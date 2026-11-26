@@ -1,0 +1,59 @@
+{
+  "name": "codinglearningpoint-nextjs",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Coding Learning Point - Modern Next.js Full-Stack LMS & AI Platform",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "node --import tsx scripts/build-search-index.ts && node --import tsx --test tests/*.test.*",
+    "db:push": "prisma db push",
+    "db:generate": "prisma generate",
+    "db:import-sqlite": "tsx scripts/migrate-sqlite-to-postgres.ts",
+    "test:smoke": "node scripts/production-smoke.mjs",
+    "test:security": "node --test tests/security-contracts.test.mjs",
+    "predev": "node --import tsx scripts/build-search-index.ts",
+    "prebuild": "node --import tsx scripts/build-search-index.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "better-sqlite3": "^12.11.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.453.0",
+    "next": "16.4.6",
+    "pg": "^8.23.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "resend": "^6.37.0",
+    "tailwind-merge": "^2.6.1"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.20.5",
+    "@types/pg": "^8.15.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.6.2",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.4.6",
+    "postcss": "^8.5.32",
+    "prisma": "^7.10.1",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "better-sqlite3@12.11.1": true
+  },
+  "overrides": {
+    "minimatch": "^11.0.3",
+    "@prisma/config": { "effect": "3.22.1" }
+  }
+}

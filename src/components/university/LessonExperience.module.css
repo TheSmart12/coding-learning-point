@@ -1,0 +1,23 @@
+.reading > div > * + * {
+  margin-block-start: 1rem;
+}
+
+.reading > div > :is(h2, h3, h4) {
+  color: var(--clp-text);
+  font-weight: 650;
+}
+
+.reading > div > h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.reading > div > :is(p, ul, ol) {
+  color: var(--clp-muted);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.reading > div > pre {
+  color: #e2e8f0;
+}

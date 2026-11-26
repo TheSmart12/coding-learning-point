@@ -1,0 +1,340 @@
+// Prisma Schema for CodingLearningPoint / Coding Learning Point
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String          @id @default(uuid())
+  email         String          @unique
+  name          String
+  password      String
+  role          String          @default("STUDENT")
+  avatar        String?
+  bio           String?
+  xp            Int             @default(0)
+  streak        Int             @default(1)
+  lastActiveDate DateTime?
+  isSuspended   Boolean         @default(false)
+  sessionVersion Int             @default(0)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  enrollments   Enrollment[]
+  progress      LessonProgress[]
+  quizAttempts  QuizAttempt[]
+  bookmarks     Bookmark[]
+  certificates  Certificate[]
+  universityProgress UniversityLessonProgress[]
+  universityQuizAttempts UniversityQuizAttempt[]
+  assignmentSubmissions AssignmentSubmission[]
+  organizationMemberships OrganizationMembership[]
+  courseEntitlements CourseEntitlement[]
+  bookSubscription BookSubscription?
+  authoredCourses Course[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model BookSubscription {
+  userId      String    @id
+  expiresAt   DateTime
+  revokedAt   DateTime?
+  updatedById String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Course {
+  id          String       @id @default(uuid())
+  title       String
+  slug        String       @unique
+  description String
+  track       String
+  difficulty  String       @default("BEGINNER")
+  thumbnail   String?
+  duration    String
+  rating      Float        @default(4.9)
+  isPublished Boolean      @default(true)
+  accessPolicy String       @default("PUBLIC_FREE")
+  createdById String?
+  creator     User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  modules     Module[]
+  enrollments Enrollment[]
+  organizationCourseGrants OrganizationCourseGrant[]
+  entitlements CourseEntitlement[]
+
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Course_clp_search_title_trgm_idx")
+}
+
+model Module {
+  id          String   @id @default(uuid())
+  title       String
+  order       Int
+  courseId    String
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  lessons     Lesson[]
+  quizzes     Quiz[]
+
+  @@unique([courseId, order])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Module_clp_search_title_trgm_idx")
+}
+
+model Lesson {
+  id          String           @id @default(uuid())
+  title       String
+  slug        String
+  duration    String
+  content     String           // Markdown / formatted content
+  videoUrl    String?
+  starterCode String?
+  isFreePreview Boolean @default(false)
+  order       Int
+  moduleId    String
+  module      Module           @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  progress    LessonProgress[]
+  bookmarks   Bookmark[]
+
+  @@unique([moduleId, order])
+  @@index([title(ops: raw("gin_trgm_ops"))], type: Gin, map: "Lesson_clp_search_title_trgm_idx")
+}
+
+model Enrollment {
+  id          String   @id @default(uuid())
+  userId      String
+  courseId    String
+  enrolledAt  DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
+
+model LessonProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  lessonId    String
+  completed   Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model Quiz {
+  id          String        @id @default(uuid())
+  title       String
+  moduleId    String
+  passingScore Int          @default(70)
+  module      Module        @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  questions   Question[]
+  attempts    QuizAttempt[]
+}
+
+model Question {
+  id          String   @id @default(uuid())
+  quizId      String
+  prompt      String
+  options     String   // JSON string array of choices
+  correctIdx  Int
+  explanation String
+  quiz        Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid())
+  userId    String
+  quizId    String
+  score     Int
+  passed    Boolean
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+}
+
+model Project {
+  id          String       @id @default(uuid())
+  title       String
+  slug        String       @unique
+  description String
+  difficulty  String
+  track       String
+  techStack   String       // Comma-separated or JSON
+  tasks       String       // JSON array of milestone tasks
+  starterRepo String?
+  demoUrl     String?
+}
+
+model Assignment {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  courseId    String
+  dueDate     DateTime?
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  lessonId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+}
+
+model Certificate {
+  id           String   @id @default(uuid())
+  code         String   @unique
+  userId       String
+  courseTitle  String
+  issuedAt     DateTime @default(now())
+  recipientName String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+// University programme records (separate from legacy course lessons).
+model UniversityLessonProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  lessonKey   String
+  completed   Boolean  @default(false)
+  completedAt DateTime?
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonKey])
+  @@index([userId, completed])
+}
+
+model UniversityQuizAttempt {
+  id          String   @id @default(uuid())
+  userId      String
+  lessonKey   String
+  score       Int
+  total       Int
+  passed      Boolean
+  answers     String   // JSON map of question index to selected option index
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonKey, createdAt])
+}
+
+model AssignmentSubmission {
+  id          String   @id @default(uuid())
+  userId      String
+  lessonKey   String
+  response    String
+  status      String   @default("PENDING")
+  score       Int?
+  feedback    String?
+  submittedAt DateTime @default(now())
+  gradedAt    DateTime?
+  gradedById  String?
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonKey, submittedAt])
+  @@index([status, submittedAt])
+}
+
+
+model AuthRateLimit {
+  id          String   @id
+  attempts    Int      @default(0)
+  windowStart DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([windowStart])
+}
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+// Tenant membership does not grant premium access without a course grant.
+model Organization {
+  id String @id @default(uuid())
+  name String
+  slug String @unique
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  memberships OrganizationMembership[]
+  courseGrants OrganizationCourseGrant[]
+  batches InstituteBatch[]
+}
+
+model OrganizationMembership {
+  id String @id @default(uuid())
+  organizationId String
+  userId String
+  role String @default("STUDENT") // OWNER, INSTRUCTOR, STUDENT
+  isActive Boolean @default(true)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  @@unique([organizationId, userId])
+  batchMemberships InstituteBatchMembership[]
+  @@index([userId, isActive])
+}
+
+model OrganizationCourseGrant {
+  id String @id @default(uuid())
+  organizationId String
+  courseId String
+  isActive Boolean @default(true)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  @@unique([organizationId, courseId])
+  @@index([courseId, isActive])
+}
+
+// Direct entitlement is reserved for future individual paid / manual grants.
+model CourseEntitlement {
+  id String @id @default(uuid())
+  userId String
+  courseId String
+  isActive Boolean @default(true)
+  expiresAt DateTime?
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  course Course @relation(fields: [courseId], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  @@unique([userId, courseId])
+}
+
+// An institute owns batches; a student can join only via an active institute membership.
+model InstituteBatch {
+  id String @id @default(uuid())
+  organizationId String
+  name String
+  isActive Boolean @default(true)
+  createdAt DateTime @default(now())
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  memberships InstituteBatchMembership[]
+  @@unique([organizationId, name])
+}
+
+model InstituteBatchMembership {
+  id String @id @default(uuid())
+  batchId String
+  organizationMembershipId String
+  isActive Boolean @default(true)
+  batch InstituteBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  organizationMembership OrganizationMembership @relation(fields: [organizationMembershipId], references: [id], onDelete: Cascade)
+  @@unique([batchId, organizationMembershipId])
+}
