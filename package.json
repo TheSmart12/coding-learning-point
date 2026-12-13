@@ -16,7 +16,7 @@
     "test:smoke": "node scripts/production-smoke.mjs",
     "test:security": "node --test tests/security-contracts.test.mjs",
     "predev": "node --import tsx scripts/build-search-index.ts",
-    "prebuild": "node --import tsx scripts/build-search-index.ts"
+    "prebuild": "npm run db:generate && node --import tsx scripts/build-search-index.ts"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.10.1",
